@@ -1,0 +1,34 @@
+package com.nvk.lesson7.service;
+
+import com.nvk.lesson7.entity.Category;
+import com.nvk.lesson7.Repositoty.CategoryRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Optional;
+@Service
+public class CategoryService {
+    @Autowired
+    private com.nvk.lesson7.Repositoty.CategoryRepository categoryRepository;
+    public CategoryService(com.nvk.lesson7.Repositoty.CategoryRepository
+                                   categoryRepository) {
+        this.categoryRepository = categoryRepository;
+    }
+    // Lấy danh sách
+    public List<Category> getAllCategories() {
+        System.out.println(categoryRepository.findAll());
+        return categoryRepository.findAll();
+    }
+    // Lấy category theo id
+    public Optional<Category> getCategoryById(Long id) {
+        return categoryRepository.findById(id);
+    }
+    // Cập nhật dữ liệu bảng category: create / update
+    public Category saveCategory(Category category) {
+        return categoryRepository.save(category);
+    }
+    // Xóa category theo id
+    public void deleteCategory(Long id) {
+        categoryRepository.deleteById(id);
+    }
+}
